@@ -2,9 +2,9 @@ name: Python application
 
 on:
   push:
-    branches: ["master"]
+    branches: ["main"]
   pull_request:
-    branches: ["master"]
+    branches: ["main"]
 
 permissions:
   contents: read
@@ -12,13 +12,12 @@ permissions:
 
 jobs:
   prueba:
-
     # Levantar una maquina virtual
     runs-on: ubuntu-latest
 
     steps:
       # 1. Descargar el codigo del repositorio
-      - name: Descargar el codigo del repositorioS
+      - name: Descargar el codigo del repositorio
         uses: actions/checkout@v4
 
       # 2. Configurar Python
