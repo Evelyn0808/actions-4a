@@ -12,4 +12,4 @@ def test_multiplicar():
     assert multiplicar(3,4)==12
 
 def test_dividir():
-    assert dividir(8,4)==3
+    assert dividir(8,4)==2

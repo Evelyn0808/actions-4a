@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   prueba:
@@ -35,4 +36,14 @@ jobs:
       run: |
         pytest -v
       
-      #5. Crear la imagen
+      # 5. Construir la imagen
+    - name: Construir imagen de docker
+      run: docker build -t ghcr.io/evelyn0808/actions-4a:1.0.0 .
+
+    # 6. Login a github - se debe crear la variable o secret GHCR_PATH
+    - name: Login en GitHub registry
+      run: echo "${{ secrets.GHCR_PATH }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+    #7.Publicar la imagen creada
+    - name: Publicar imagen en GitHub registry 
+      run: docker push ghcr.io/evelyn0808/actions-4a:1.0.0
