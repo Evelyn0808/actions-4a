@@ -2,9 +2,9 @@ name: Python application
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["master"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["master"]
 
 permissions:
   contents: read
@@ -13,37 +13,40 @@ permissions:
 jobs:
   prueba:
 
-    #levantar una maquina virtual
-
+    # Levantar una maquina virtual
     runs-on: ubuntu-latest
 
     steps:
-    #1 Descargar ek codigo del repositorio
-    - name: Descargar el codigo el repositorioS
-      uses: actions/checkout@v4
-    #2. Configurar python , esto instala y configura
-    - name: Set up Python 3.10
-      uses: actions/setup-python@v5
-      with:
-        python-version: "3.10"
-      #3. Instalar dependencias
-    - name: Install dependencies
-      run: |
-         pip install -r requirements.txt
+      # 1. Descargar el codigo del repositorio
+      - name: Descargar el codigo del repositorioS
+        uses: actions/checkout@v4
 
-       #4. Ejecutar las pruebas
-    - name: Test with pytest
-      run: |
-        pytest -v
-      
+      # 2. Configurar Python
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      # 3. Instalar dependencias
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      # 4. Ejecutar las pruebas
+      - name: Test with pytest
+        run: |
+          pytest -v
+
       # 5. Construir la imagen
-    - name: Construir imagen de docker
-      run: docker build -t ghcr.io/evelyn0808/actions-4a:1.0.0 .
+      - name: Construir imagen de docker
+        run: docker build -t ghcr.io/evelyn0808/actions-4a:1.0.0 .
 
-    # 6. Login a github - se debe crear la variable o secret GHCR_PATH
-    - name: Login en GitHub registry
-      run: echo "${{ secrets.GHCR_PATH }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      # 6. Login a github
+      - name: Login en GitHub registry
+        if: github.event_name == 'push'
+        run: echo "${{ secrets.GHCR_PATH }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
-    #7.Publicar la imagen creada
-    - name: Publicar imagen en GitHub registry 
-      run: docker push ghcr.io/evelyn0808/actions-4a:1.0.0
+      # 7. Publicar la imagen creada
+      - name: Publicar imagen
+        if: github.event_name == 'push'
+        run: docker push ghcr.io/evelyn0808/actions-4a:1.0.0
